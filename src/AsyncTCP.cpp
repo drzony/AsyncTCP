@@ -1514,6 +1514,7 @@ void AsyncServer::begin() {
     return;
   }
 
+  ip_set_option(_pcb, SOF_REUSEADDR);
   err = _tcp_bind(&_pcb, &_addr, _port);
 
   if (err != ERR_OK) {
